@@ -30,12 +30,12 @@ Repositório com os desafios práticos do curso, organizados por semestre e disc
 
 ### Introdução à Programação de Computadores
 
-| Desafio | Prazo | Status | Conceitos |
-| --- | :---: | :---: | --- |
-| [Cartas Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | 17/06/2025 | ✅ | Entrada/saída, tipos e cálculos |
-| [Lógica Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | 17/06/2025 | ✅ | Decisões, menus e comparações |
-| [Xadrez](1-semestre/introducao-a-programacao-de-computadores/xadrez/) | 17/06/2025 | ✅ | Repetição, loops aninhados e recursão |
-| [Batalha Naval](1-semestre/introducao-a-programacao-de-computadores/batalha-naval/) | 17/06/2025 | ✅ | Vetores e matrizes |
+| Desafio | Status | Conceitos |
+| --- | :---: | --- |
+| [Cartas Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | ✅ | Entrada/saída, tipos e cálculos |
+| [Lógica Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | ✅ | Decisões, menus e comparações |
+| [Xadrez](1-semestre/introducao-a-programacao-de-computadores/xadrez/) | ✅ | Repetição, loops aninhados e recursão |
+| [Batalha Naval](1-semestre/introducao-a-programacao-de-computadores/batalha-naval/) | ✅ | Vetores e matrizes |
 
 > Os dois desafios de Super Trunfo usam o mesmo programa, que integra cadastro, cálculos e lógica de comparação.
 
@@ -43,12 +43,12 @@ Repositório com os desafios práticos do curso, organizados por semestre e disc
 
 ### Estrutura de Dados
 
-| Desafio | Prazo | Status | Conceitos |
-| --- | :---: | :---: | --- |
-| [War Estruturado - Tema 1](2-semestre/estrutura-de-dados/war-estruturado/) | 01/12/2025 | ✅ | `struct`, vetores e menus |
-| [Free Fire - Tema 2](2-semestre/estrutura-de-dados/free-fire/) | 01/12/2025 | ✅ | `struct`, lista encadeada, busca e ordenação |
-| [Tetris Stack - Tema 3](2-semestre/estrutura-de-dados/tetris-stack/) | 01/12/2025 | ✅ | Fila circular e pilha |
-| [Detective Quest - Tema 4](2-semestre/estrutura-de-dados/detective-quest/) | 01/12/2025 | ✅ | Árvore binária, BST e tabela hash |
+| Desafio | Status | Conceitos |
+| --- | :---: | --- |
+| [War Estruturado - Tema 1](2-semestre/estrutura-de-dados/war-estruturado/) | ✅ | `struct`, vetores e menus |
+| [Free Fire - Tema 2](2-semestre/estrutura-de-dados/free-fire/) | ✅ | `struct`, lista encadeada, busca e ordenação |
+| [Tetris Stack - Tema 3](2-semestre/estrutura-de-dados/tetris-stack/) | ✅ | Fila circular e pilha |
+| [Detective Quest - Tema 4](2-semestre/estrutura-de-dados/detective-quest/) | ✅ | Árvore binária, BST e tabela hash |
 
 ## ☕ 4º semestre
 
