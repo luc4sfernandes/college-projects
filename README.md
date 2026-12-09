@@ -24,18 +24,16 @@ Repositório com os desafios práticos do curso, organizados por semestre e disc
 
 > Os projetos em C foram preservados como entregues. Os projetos em Java estão em revisão.
 
-> ✅ = desafio concluído.
-
 ## 🗓️ 1º semestre
 
 ### Introdução à Programação de Computadores
 
-| Desafio | Status | Conceitos |
-| --- | :---: | --- |
-| [Cartas Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | ✅ | Entrada/saída, tipos e cálculos |
-| [Lógica Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | ✅ | Decisões, menus e comparações |
-| [Xadrez](1-semestre/introducao-a-programacao-de-computadores/xadrez/) | ✅ | Repetição, loops aninhados e recursão |
-| [Batalha Naval](1-semestre/introducao-a-programacao-de-computadores/batalha-naval/) | ✅ | Vetores e matrizes |
+| Desafio | Conceitos |
+| --- | --- |
+| [Cartas Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | Entrada/saída, tipos e cálculos |
+| [Lógica Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | Decisões, menus e comparações |
+| [Xadrez](1-semestre/introducao-a-programacao-de-computadores/xadrez/) | Repetição, loops aninhados e recursão |
+| [Batalha Naval](1-semestre/introducao-a-programacao-de-computadores/batalha-naval/) | Vetores e matrizes |
 
 > Os dois desafios de Super Trunfo usam o mesmo programa, que integra cadastro, cálculos e lógica de comparação.
 
@@ -43,12 +41,12 @@ Repositório com os desafios práticos do curso, organizados por semestre e disc
 
 ### Estrutura de Dados
 
-| Desafio | Status | Conceitos |
-| --- | :---: | --- |
-| [War Estruturado - Tema 1](2-semestre/estrutura-de-dados/war-estruturado/) | ✅ | `struct`, vetores e menus |
-| [Free Fire - Tema 2](2-semestre/estrutura-de-dados/free-fire/) | ✅ | `struct`, lista encadeada, busca e ordenação |
-| [Tetris Stack - Tema 3](2-semestre/estrutura-de-dados/tetris-stack/) | ✅ | Fila circular e pilha |
-| [Detective Quest - Tema 4](2-semestre/estrutura-de-dados/detective-quest/) | ✅ | Árvore binária, BST e tabela hash |
+| Desafio | Conceitos |
+| --- | --- |
+| [War Estruturado - Tema 1](2-semestre/estrutura-de-dados/war-estruturado/) | `struct`, vetores e menus |
+| [Free Fire - Tema 2](2-semestre/estrutura-de-dados/free-fire/) | `struct`, lista encadeada, busca e ordenação |
+| [Tetris Stack - Tema 3](2-semestre/estrutura-de-dados/tetris-stack/) | Fila circular e pilha |
+| [Detective Quest - Tema 4](2-semestre/estrutura-de-dados/detective-quest/) | Árvore binária, BST e tabela hash |
 
 ## ☕ 4º semestre
 
