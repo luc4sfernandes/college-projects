@@ -1,4 +1,6 @@
-import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
 
 public class Carta {
     String codigo;
@@ -23,36 +25,31 @@ public class Carta {
 
     }
 
-    public void cadastroCarta(){
+    public void cadastroCarta() throws NumberFormatException, IOException{
         // Criação de um objeto para entrada de dados
-        Scanner entrada = new Scanner(System.in);
+         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
 
         System.out.println("Uma letra de 'A' a 'H': ");
-        this.letra = entrada.next().charAt(0); // Extrai primeiro caractere da String
-
-        entrada.nextLine(); // <-- LIMPA O BUFFER (consome o "\n" que sobrou
+        this.letra = entrada.readLine().charAt(0); // Extrai primeiro caractere da String
         
         System.out.println("A letra do estado seguida de um número de 01 a 04: ");
-        this.codigo = entrada.nextLine();
-
-        // entrada.nextLine(); // <-- LIMPA O BUFFER (consome o "\n" que sobrou)
+        this.codigo = entrada.readLine();
 
         System.out.println("Digite o nome da cidade: ");
-        this.cidade = entrada.nextLine();
+        this.cidade = entrada.readLine();
         
         System.out.println("Digite a população: ");
-        this.populacao = entrada.nextInt();
+        this.populacao = Integer.parseInt(entrada.readLine());
         
         System.out.println("Digite a área: ");
-        this.area = entrada.nextDouble();
+        this.area = Double.parseDouble(entrada.readLine());
         
         System.out.println("Digite o PIB: ");
-        this.pib = entrada.nextDouble();
+        this.pib = Double.parseDouble(entrada.readLine());
         
         System.out.println("Digite o número de pontos turísticos: ");
-        this.pontosTuristicos = entrada.nextInt();
+        this.pontosTuristicos = Integer.parseInt(entrada.readLine());
 
-        entrada.close();
     }
 
     public void imprimir(){
