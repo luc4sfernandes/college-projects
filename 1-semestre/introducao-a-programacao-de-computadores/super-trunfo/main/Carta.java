@@ -3,6 +3,7 @@ import java.io.InputStreamReader;
 import java.io.IOException;
 
 public class Carta {
+    String nome;
     String codigo;
     String cidade;
     char letra;
@@ -11,7 +12,8 @@ public class Carta {
     double area;
     double pib;
 
-    Carta(String codigo, String cidade, char letra, int populacao, int pontosTuristicos, double area, double pib){
+    Carta(String nome, String codigo, String cidade, char letra, int populacao, int pontosTuristicos, double area, double pib){
+        this.nome = nome;
         this.codigo = codigo;
         this.cidade = cidade;
         this.letra = letra;
@@ -21,6 +23,11 @@ public class Carta {
         this.pib = pib;
     }
 
+    // Metodo contrutor criado para declarar o nome automaticamente no main
+    Carta(String nome){
+        this.nome = nome;
+    }
+
     Carta(){
 
     }
@@ -28,6 +35,8 @@ public class Carta {
     public void cadastroCarta() throws NumberFormatException, IOException{
         // Criação de um objeto para entrada de dados
          BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.printf("// %s // \n", nome);
 
         System.out.println("Uma letra de 'A' a 'H': ");
         this.letra = entrada.readLine().charAt(0); // Extrai primeiro caractere da String
@@ -49,11 +58,11 @@ public class Carta {
         
         System.out.println("Digite o número de pontos turísticos: ");
         this.pontosTuristicos = Integer.parseInt(entrada.readLine());
-
     }
 
     public void imprimir(){
-        System.out.printf("Letra: %c\nCodigo: %s\nCidade: %s\nPopulação: %d\nAréa: %f\nPIB: %f\nPontos Turisticos: %d\n", 
+        System.out.printf("// %s //\n", nome);
+        System.out.printf("Letra: %c\nCódigo: %s\nCidade: %s\nPopulação: %d\nAréa: %f\nPIB: %f\nPontos Turisticos: %d\n", 
             letra, codigo, cidade, populacao, area, pib, pontosTuristicos
         );
     }
