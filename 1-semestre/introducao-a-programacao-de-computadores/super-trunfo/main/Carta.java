@@ -65,5 +65,16 @@ public class Carta {
         System.out.printf("Letra: %c\nCódigo: %s\nCidade: %s\nPopulação: %d\nAréa: %f\nPIB: %f\nPontos Turisticos: %d\n", 
             letra, codigo, cidade, populacao, area, pib, pontosTuristicos
         );
+
+        System.out.printf("Densidade Populacional: %.2f\nPIB per Capita: %.2f", densidadePopulacional(), perCapita());
     }
+
+    public double densidadePopulacional(){
+        return populacao / area;
+    }
+
+    public double perCapita(){
+        return  pib / populacao;
+    }
+
 }

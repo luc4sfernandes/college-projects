@@ -20,6 +20,7 @@ public class Main {
 
         for(Carta ind : cartas){
             ind.imprimir();
+            System.out.println();
         }
         
         entrada.close();
