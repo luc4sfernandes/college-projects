@@ -19,7 +19,7 @@ Este projeto recria, em Java, o desafio Super Trunfo - Países. O enunciado orig
 - [Como compilar e executar](#como-compilar-e-executar)
 - [Como usar](#como-usar)
 - [Classes](#classes)
-- [Observações e limitações atuais](#observações-e-limitações-atuais)
+- [Dívida técnica e refatoração futura](#dívida-técnica-e-refatoração-futura)
 
 ## Estrutura do projeto
 
@@ -148,7 +148,7 @@ Venceu PIB per Capita - Carta 2
 PIB per Capita: 7,67
 ```
 
-A ordem das comparações é: população, área, PIB, pontos turísticos, densidade demográfica e PIB per capita.
+A ordem das comparações é: população, área, PIB, pontos turísticos, densidade demográfica e PIB per capita. Para densidade demográfica, vence a carta com o menor valor; nos demais atributos, vence a carta com o maior valor.
 
 ## Classes
 
@@ -166,15 +166,26 @@ Armazena os dados de uma carta e faz os cálculos:
 
 Compara cartas vizinhas na lista (`i` com `i + 1`) e guarda o resultado no `LinkedMap`. Cada atributo tem um método próprio: `comparacaoPopulacao()`, `comparacaoArea()`, `comparacaoPib()`, `comparacaoPontosTuristicos()`, `comparacaoDensidadePopulacional()` e `comparacaoPibPercapita()`.
 
+A classe funciona e cobre quase todo o comportamento pedido no README do `Original/`, mas tem problemas estruturais que pedem refatoração futura. Veja [Dívida técnica e refatoração futura](#dívida-técnica-e-refatoração-futura).
+
 ### `Main`
 
 Lê a quantidade de cartas, cria os objetos, chama o cadastro, imprime as cartas e executa as comparações na ordem definida.
 
-## Observações e limitações atuais
+## Dívida técnica e refatoração futura
+
+A classe `Comparacao` funciona e cobre quase todo o comportamento pedido no README do `Original/` (**Código original do projeto**). Mesmo assim, precisa de refatoração futura por causa de problemas de estrutura e manutenção:
+
+- **Baixa legibilidade:** os seis métodos são quase iguais e repetem o mesmo laço, os mesmos `if` e o mesmo padrão de `mapa.put(...)`. O objetivo de cada método só aparece no nome e nas strings das chaves.
+- **Repetição e volume desnecessário de código:** a mesma lógica de comparação está duplicada seis vezes. Alterar uma regra exige editar todos os métodos e aumenta a chance de esquecer um deles.
+- **Manutenção difícil:** a lógica de comparação está misturada com a gravação no `LinkedMap` e com a impressão da saída. Corrigir ou ampliar um atributo pode afetar os outros.
+- **Pouca extensibilidade:** tarefas simples como adicionar tratamento de empate ou avaliar mais de 2 cartas que não sejam vizinhas exigem refatorar a classe, não apenas um ajuste pequeno. Os índices fixos usados na impressão (`mapa.get(0)` a `mapa.get(5)`) também dependem da ordem exata das inserções.
+- **Refatoração sugerida:** centralizar a comparação em um método reutilizável, registrar o resultado de cada atributo de forma explícita, tratar empates no mesmo ponto e separar a lógica de comparação da impressão. Depois, avaliar todos os pares de cartas (ou apenas duas, conforme o escopo) fica direto.
+
+### Pendências e limitações atuais
 
 - As comparações são feitas apenas entre cartas vizinhas, não entre todos os pares.
 - Empates não são tratados; os comentários `Não feito tratamento caso empate!!!` marcam esses pontos.
 - A impressão das comparações usa índices fixos (`mapa.get(0)` a `mapa.get(5)`). Se houver empate, as chaves podem mudar de posição.
-- Para densidade demográfica, o código atual considera vencedora a carta com o **maior** valor. No enunciado original, vence a carta com o **menor** valor.
 - O programa não valida quantidade menor que 2 cartas; nesse caso a execução pode falhar.
-- Área e PIB são exibidos com 6 casas decimais no cadastro e com 2 casas nas comparações.
+- Área e PIB são exibidos com 2 casas decimais nas comparações. No cadastro, o código atual ainda usa `%f`, que mostra 6 casas.

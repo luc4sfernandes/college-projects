@@ -41,7 +41,7 @@ public class Comparacao {
             // Não feito tratamento caso empate!!!
         }
 
-        System.out.printf("Venceu %s%nÁrea: %.2f%n%n", mapa.get(1), mapa.getValue(1));
+        System.out.printf("Venceu %s%nÁrea: %.6f%n%n", mapa.get(1), mapa.getValue(1));
     }
 
     public void comparacaoPib() {
@@ -57,7 +57,7 @@ public class Comparacao {
             // Não feito tratamento caso empate!!!
         }
 
-        System.out.printf("Venceu %s%nPIB: %.2f%n%n", mapa.get(2), mapa.getValue(2));
+        System.out.printf("Venceu %s%nPIB: %.6f%n%n", mapa.get(2), mapa.getValue(2));
     }
 
     public void comparacaoPontosTuristicos() {
@@ -79,12 +79,12 @@ public class Comparacao {
 
     public void comparacaoDensidadePopulacional() {
         for (int i = 0; i < quantidade - 1; i++) {
-            if (cartas.get(i).densidadePopulacional() > cartas.get(i + 1).densidadePopulacional()) {
+            if (cartas.get(i).densidadePopulacional() < cartas.get(i + 1).densidadePopulacional()) {
                 mapa.put("Densidade Demográfica - " + cartas.get(i).nome,
                         Double.valueOf(cartas.get(i).densidadePopulacional()));
             }
 
-            if (cartas.get(i).densidadePopulacional() < cartas.get(i + 1).densidadePopulacional()) {
+            if (cartas.get(i).densidadePopulacional() > cartas.get(i + 1).densidadePopulacional()) {
                 mapa.put("Densidade Demográfica - " + cartas.get(i + 1).nome,
                         Double.valueOf(cartas.get(i + 1).densidadePopulacional()));
             }

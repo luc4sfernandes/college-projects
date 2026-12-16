@@ -7,6 +7,7 @@ import org.apache.commons.collections4.map.LinkedMap;
 public class Main {
 
     public static void main(String[] args) throws NumberFormatException, IOException {
+        
         Scanner entrada = new Scanner(System.in);
         List<Carta> cartas = new ArrayList<>();
         LinkedMap<String, Object> mapa = new LinkedMap<>(); // Tabela (chave, valor) que mantém a ordem de entrada
@@ -27,13 +28,13 @@ public class Main {
         }
 
         // Criação no ponto certo do objeto para as comparações
-        Comparacao comparacao = new Comparacao(mapa, cartas, quantidade);
-        comparacao.comparacaoPopulacao();
-        comparacao.comparacaoArea();
-        comparacao.comparacaoPib();
-        comparacao.comparacaoPontosTuristicos();
-        comparacao.comparacaoDensidadePopulacional();
-        comparacao.comparacaoPibPercapita();
+        Comparacao obj = new Comparacao(mapa, cartas, quantidade);
+        obj.comparacaoPopulacao();
+        obj.comparacaoArea();
+        obj.comparacaoPib();
+        obj.comparacaoPontosTuristicos();
+        obj.comparacaoDensidadePopulacional();
+        obj.comparacaoPibPercapita();
 
         entrada.close();
     }
