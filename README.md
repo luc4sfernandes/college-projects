@@ -30,12 +30,11 @@ Repositório com os desafios práticos do curso, organizados por semestre e disc
 
 | Desafio | Conceitos |
 | --- | --- |
-| [Cartas Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | Entrada/saída, tipos e cálculos |
-| [Lógica Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | Decisões, menus e comparações |
+| ✅ [Super Trunfo](1-semestre/introducao-a-programacao-de-computadores/super-trunfo/) | Entrada/saída, tipos, cálculos, decisões e comparações |
 | [Xadrez](1-semestre/introducao-a-programacao-de-computadores/xadrez/) | Repetição, loops aninhados e recursão |
 | [Batalha Naval](1-semestre/introducao-a-programacao-de-computadores/batalha-naval/) | Vetores e matrizes |
 
-> Os dois desafios de Super Trunfo usam o mesmo programa, que integra cadastro, cálculos e lógica de comparação.
+> ✅ Projeto concluído.
 
 ## 🗂️ 2º semestre
 
