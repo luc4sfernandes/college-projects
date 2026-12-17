@@ -22,10 +22,7 @@ public class Main {
 
         System.out.println();
 
-        for (Carta carta : cartas) {
-            carta.imprimir();
-            System.out.println();
-        }
+        cartas.forEach((carta) -> {carta.imprimir(); System.out.println(); });
 
         // Criação no ponto certo do objeto para as comparações
         Comparacao obj = new Comparacao(mapa, cartas, quantidadeCartas);
