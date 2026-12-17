@@ -13,9 +13,9 @@ public class Main {
         LinkedMap<String, Object> mapa = new LinkedMap<>(); // Tabela (chave, valor) que mantém a ordem de entrada
 
         System.out.println("Quantas Deseja Criar ?");
-        int quantidade = entrada.nextInt(); // Bug: quebra tudo se escolher menos que 2
+        int quantidadeCartas = entrada.nextInt(); // Bug: quebra tudo se escolher menos que 2
 
-        for (int i = 0; i < quantidade; i++) {
+        for (int i = 0; i < quantidadeCartas; i++) {
             cartas.add(new Carta(String.format("Carta %d", i + 1))); // O %d serve como um "alvo" para o número inteiro
             cartas.get(i).cadastroCarta(); // "Puxa" o objeto e cadastra os elementos dessa carta
         }
@@ -28,7 +28,7 @@ public class Main {
         }
 
         // Criação no ponto certo do objeto para as comparações
-        Comparacao obj = new Comparacao(mapa, cartas, quantidade);
+        Comparacao obj = new Comparacao(mapa, cartas, quantidadeCartas);
         obj.comparacaoPopulacao();
         obj.comparacaoArea();
         obj.comparacaoPib();
