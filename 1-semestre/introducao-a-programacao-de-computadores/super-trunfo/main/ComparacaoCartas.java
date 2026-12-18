@@ -1,0 +1,114 @@
+import java.util.List;
+import org.apache.commons.collections4.map.LinkedMap;
+
+public class ComparacaoCartas {
+    LinkedMap<String, Object> cartaGanhadora;
+    List<Carta> cartas;
+    int quantidade;
+
+    public ComparacaoCartas(LinkedMap<String, Object> cartaGanhadora, List<Carta> cartas, int quantidade) {
+        this.cartaGanhadora = cartaGanhadora;
+        this.cartas = cartas;
+        this.quantidade = quantidade;
+    }
+
+    public void populacao() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).populacao > cartas.get(i + 1).populacao) {
+                cartaGanhadora.put("População - " + cartas.get(i).nome, Integer.valueOf(cartas.get(i).populacao));
+            }
+
+            if (cartas.get(i).populacao < cartas.get(i + 1).populacao) {
+                cartaGanhadora.put("População - " + cartas.get(i + 1).nome, Integer.valueOf(cartas.get(i + 1).populacao));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nPopulação: %d%n%n", cartaGanhadora.get(0), cartaGanhadora.getValue(0));
+    }
+
+    public void area() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).area > cartas.get(i + 1).area) {
+                cartaGanhadora.put("Área - " + cartas.get(i).nome, Double.valueOf(cartas.get(i).area));
+            }
+
+            if (cartas.get(i).area < cartas.get(i + 1).area) {
+                cartaGanhadora.put("Área - " + cartas.get(i + 1).nome, Double.valueOf(cartas.get(i + 1).area));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nÁrea: %.6f%n%n", cartaGanhadora.get(1), cartaGanhadora.getValue(1));
+    }
+
+    public void pib() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).pib > cartas.get(i + 1).pib) {
+                cartaGanhadora.put("PIB - " + cartas.get(i).nome, Double.valueOf(cartas.get(i).pib));
+            }
+
+            if (cartas.get(i).pib < cartas.get(i + 1).pib) {
+                cartaGanhadora.put("PIB - " + cartas.get(i + 1).nome, Double.valueOf(cartas.get(i + 1).pib));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nPIB: %.6f%n%n", cartaGanhadora.get(2), cartaGanhadora.getValue(2));
+    }
+
+    public void pontosTuristicos() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).pontosTuristicos > cartas.get(i + 1).pontosTuristicos) {
+                cartaGanhadora.put("Pontos Turísticos - " + cartas.get(i).nome, Integer.valueOf(cartas.get(i).pontosTuristicos));
+            }
+
+            if (cartas.get(i).pontosTuristicos < cartas.get(i + 1).pontosTuristicos) {
+                cartaGanhadora.put("Pontos Turísticos - " + cartas.get(i + 1).nome,
+                        Integer.valueOf(cartas.get(i + 1).pontosTuristicos));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nPontos Turísticos: %d%n%n", cartaGanhadora.get(3), cartaGanhadora.getValue(3));
+    }
+
+    public void densidadePopulacional() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).densidadePopulacional() < cartas.get(i + 1).densidadePopulacional()) {
+                cartaGanhadora.put("Densidade Demográfica - " + cartas.get(i).nome,
+                        Double.valueOf(cartas.get(i).densidadePopulacional()));
+            }
+
+            if (cartas.get(i).densidadePopulacional() > cartas.get(i + 1).densidadePopulacional()) {
+                cartaGanhadora.put("Densidade Demográfica - " + cartas.get(i + 1).nome,
+                        Double.valueOf(cartas.get(i + 1).densidadePopulacional()));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nDensidade Demográfica: %.2f%n%n", cartaGanhadora.get(4), cartaGanhadora.getValue(4));
+    }
+
+    public void pibPercapita() {
+        for (int i = 0; i < quantidade - 1; i++) {
+            if (cartas.get(i).perCapita() > cartas.get(i + 1).perCapita()) {
+                cartaGanhadora.put("PIB per Capita - " + cartas.get(i).nome, Double.valueOf(cartas.get(i).perCapita()));
+            }
+
+            if (cartas.get(i).perCapita() < cartas.get(i + 1).perCapita()) {
+                cartaGanhadora.put("PIB per Capita - " + cartas.get(i + 1).nome,
+                        Double.valueOf(cartas.get(i + 1).perCapita()));
+            }
+
+            // Não feito tratamento caso empate!!!
+        }
+
+        System.out.printf("Venceu %s%nPIB per Capita: %.2f%n%n", cartaGanhadora.get(5), cartaGanhadora.getValue(5));
+    }
+}

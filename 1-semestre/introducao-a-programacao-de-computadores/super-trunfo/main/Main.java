@@ -10,7 +10,7 @@ public class Main {
         
         Scanner entrada = new Scanner(System.in);
         List<Carta> cartas = new ArrayList<>();
-        LinkedMap<String, Object> mapa = new LinkedMap<>(); // Tabela (chave, valor) que mantém a ordem de entrada
+        LinkedMap<String, Object> cartaGanhadora = new LinkedMap<>(); // Tabela (chave, valor) que mantém a ordem de entrada
 
         System.out.println("Quantas Deseja Criar ?");
         int quantidadeCartas = entrada.nextInt(); // Bug: quebra tudo se escolher menos que 2
@@ -25,13 +25,13 @@ public class Main {
         cartas.forEach((carta) -> {carta.imprimir(); System.out.println();});
 
         // Criação no ponto certo do objeto para as comparações
-        Comparacao obj = new Comparacao(mapa, cartas, quantidadeCartas);
-        obj.comparacaoPopulacao();
-        obj.comparacaoArea();
-        obj.comparacaoPib();
-        obj.comparacaoPontosTuristicos();
-        obj.comparacaoDensidadePopulacional();
-        obj.comparacaoPibPercapita();
+        ComparacaoCartas comparacao = new ComparacaoCartas(cartaGanhadora, cartas, quantidadeCartas);
+        comparacao.populacao();
+        comparacao.area();
+        comparacao.pib();
+        comparacao.pontosTuristicos();
+        comparacao.densidadePopulacional();
+        comparacao.pibPercapita();
 
         entrada.close();
     }
