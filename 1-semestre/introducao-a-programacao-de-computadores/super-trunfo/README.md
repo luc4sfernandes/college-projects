@@ -29,7 +29,7 @@ super-trunfo/
 ├── main/                      # Implementação em Java
 │   ├── Main.java              # Entrada de dados e fluxo principal
 │   ├── Carta.java             # Dados de uma carta e cálculos
-│   ├── Comparacao.java        # Comparações entre cartas
+│   ├── ComparacaoCartas.java  # Comparações entre cartas
 │   ├── lib/
 │   │   └── commons-collections4-4.6.0.jar
 │   └── .vscode/settings.json  # Classpath do jar no VS Code/VSCodium
@@ -91,14 +91,14 @@ No terminal, entre na pasta `main`:
 
 ```bash
 cd main
-javac -cp lib/commons-collections4-4.6.0.jar Main.java Carta.java Comparacao.java
+javac -cp lib/commons-collections4-4.6.0.jar Main.java Carta.java ComparacaoCartas.java
 java -cp .:lib/commons-collections4-4.6.0.jar Main
 ```
 
 No Windows, separe os caminhos do classpath com `;`:
 
 ```bat
-javac -cp lib\commons-collections4-4.6.0.jar Main.java Carta.java Comparacao.java
+javac -cp lib\commons-collections4-4.6.0.jar Main.java Carta.java ComparacaoCartas.java
 java -cp .;lib\commons-collections4-4.6.0.jar Main
 ```
 
@@ -140,7 +140,7 @@ Venceu População - Carta 2
 População: 3
 
 Venceu Área - Carta 1
-Área: 65,00
+Área: 65,000000
 
 ...
 
@@ -157,16 +157,17 @@ A ordem das comparações é: população, área, PIB, pontos turísticos, densi
 Armazena os dados de uma carta e faz os cálculos:
 
 - `cadastroCarta()`: lê os dados pelo terminal.
+- `lerTexto(...)` (privado): imprime a pergunta e lê uma linha.
 - `imprimir()`: mostra os dados e os valores calculados.
 - `densidadePopulacional()`: população dividida pela área.
 - `perCapita()`: PIB dividido pela população.
 - `superPoder()`: soma dos atributos e dos valores calculados. O método existe, mas não é chamado pelo fluxo atual.
 
-### `Comparacao`
+### `ComparacaoCartas`
 
-Compara cartas vizinhas na lista (`i` com `i + 1`) e guarda o resultado no `LinkedMap`. Cada atributo tem um método próprio: `comparacaoPopulacao()`, `comparacaoArea()`, `comparacaoPib()`, `comparacaoPontosTuristicos()`, `comparacaoDensidadePopulacional()` e `comparacaoPibPercapita()`.
+Compara cartas vizinhas na lista (`i` com `i + 1`) e guarda o resultado no `LinkedMap`. O método privado `comparar(...)` centraliza o laço, a extração de cada valor (via lambda ou referência de método) e o sentido da comparação (`maiorVence`). Cada atributo tem um método público que chama `comparar(...)` e imprime o resultado: `populacao()`, `area()`, `pib()`, `pontosTuristicos()`, `densidadePopulacional()` e `pibPercapita()`.
 
-A classe funciona e cobre quase todo o comportamento pedido no README do `Original/`, mas tem problemas estruturais que pedem refatoração futura. Veja [Dívida técnica e refatoração futura](#dívida-técnica-e-refatoração-futura).
+A classe preserva o comportamento original, mas ainda tem pendências de empate e uso de índices fixos. Veja [Dívida técnica e refatoração futura](#dívida-técnica-e-refatoração-futura).
 
 ### `Main`
 
@@ -174,18 +175,10 @@ Lê a quantidade de cartas, cria os objetos, chama o cadastro, imprime as cartas
 
 ## Dívida técnica e refatoração futura
 
-A classe `Comparacao` funciona e cobre quase todo o comportamento pedido no README do `Original/` (**Código original do projeto**). Mesmo assim, precisa de refatoração futura por causa de problemas de estrutura e manutenção:
+As refatorações recentes removeram a repetição do laço de comparação (`ComparacaoCartas.comparar(...)`) e do bloco de pergunta/leitura no cadastro (`Carta.lerTexto(...)`), preservando o comportamento existente. Ainda restam estes pontos:
 
-- **Baixa legibilidade:** os seis métodos são quase iguais e repetem o mesmo laço, os mesmos `if` e o mesmo padrão de `mapa.put(...)`. O objetivo de cada método só aparece no nome e nas strings das chaves.
-- **Repetição e volume desnecessário de código:** a mesma lógica de comparação está duplicada seis vezes. Alterar uma regra exige editar todos os métodos e aumenta a chance de esquecer um deles.
-- **Manutenção difícil:** a lógica de comparação está misturada com a gravação no `LinkedMap` e com a impressão da saída. Corrigir ou ampliar um atributo pode afetar os outros.
-- **Pouca extensibilidade:** tarefas simples como adicionar tratamento de empate ou avaliar mais de 2 cartas que não sejam vizinhas exigem refatorar a classe, não apenas um ajuste pequeno. Os índices fixos usados na impressão (`mapa.get(0)` a `mapa.get(5)`) também dependem da ordem exata das inserções.
-- **Refatoração sugerida:** centralizar a comparação em um método reutilizável, registrar o resultado de cada atributo de forma explícita, tratar empates no mesmo ponto e separar a lógica de comparação da impressão. Depois, avaliar todos os pares de cartas (ou apenas duas, conforme o escopo) fica direto.
-
-### Pendências e limitações atuais
-
-- As comparações são feitas apenas entre cartas vizinhas, não entre todos os pares.
-- Empates não são tratados; os comentários `Não feito tratamento caso empate!!!` marcam esses pontos.
-- A impressão das comparações usa índices fixos (`mapa.get(0)` a `mapa.get(5)`). Se houver empate, as chaves podem mudar de posição.
-- O programa não valida quantidade menor que 2 cartas; nesse caso a execução pode falhar.
-- Área e PIB são exibidos com 2 casas decimais nas comparações. No cadastro, o código atual ainda usa `%f`, que mostra 6 casas.
+- **Empates não tratados:** quando os valores são iguais, `comparar(...)` não grava resultado. Com índices fixos na impressão, um empate pode deslocar as chaves e gerar exceção ou valor incorreto.
+- **Comparação apenas entre cartas vizinhas:** o laço compara `i` com `i + 1`, não todos os pares. Com 3 ou mais cartas, um mesmo atributo pode inserir mais de uma chave e quebrar os índices fixos usados na impressão.
+- **Impressão acoplada à ordem de inserção:** os métodos usam `resultadosPorAtributo.get(0)` até `get(5)` e `getValue(0)` até `getValue(5)`. O ideal é guardar o vencedor e o valor por atributo, sem depender da posição no mapa.
+- **Validação de entrada limitada:** o programa não valida quantidade menor que 2 cartas; nesse caso a execução pode falhar.
+- **Próximos passos:** tratar empate em `comparar(...)`, registrar o resultado de cada atributo de forma explícita e remover os índices fixos da impressão.
