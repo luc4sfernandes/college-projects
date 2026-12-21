@@ -10,21 +10,20 @@ public class Main {
         
         Scanner entrada = new Scanner(System.in);
         List<Carta> cartas = new ArrayList<>();
-        LinkedMap<String, Object> resultadosPorAtributo = new LinkedMap<>(); // Tabela (chave, valor) que mantém a ordem de entrada
+        LinkedMap<String, Object> resultadosPorAtributo = new LinkedMap<>();
 
         System.out.println("Quantas Deseja Criar ?");
         int quantidadeCartas = entrada.nextInt(); // Bug: quebra tudo se escolher menos que 2
 
         for (int i = 0; i < quantidadeCartas; i++) {
-            cartas.add(new Carta(String.format("Carta %d", i + 1))); // O %d serve como um "alvo" para o número inteiro
-            cartas.get(i).cadastroCarta(); // "Puxa" o objeto e cadastra os elementos dessa carta
+            cartas.add(new Carta(String.format("Carta %d", i + 1)));
+            cartas.get(i).cadastroCarta();
         }
 
         System.out.println();
 
         cartas.forEach((carta) -> {carta.imprimir(); System.out.println();});
 
-        // Criação no ponto certo do objeto para as comparações
         ComparacaoCartas comparacao = new ComparacaoCartas(resultadosPorAtributo, cartas, quantidadeCartas);
         comparacao.populacao();
         comparacao.area();

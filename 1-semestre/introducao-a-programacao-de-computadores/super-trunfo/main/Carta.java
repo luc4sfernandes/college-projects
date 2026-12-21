@@ -24,7 +24,6 @@ public class Carta {
         this.pib = pib;
     }
 
-    // Método construtor criado para declarar o nome automaticamente no Main
     Carta(String nome) {
         this.nome = nome;
     }
@@ -33,12 +32,11 @@ public class Carta {
     }
 
     public void cadastroCarta() throws NumberFormatException, IOException {
-        // Criação de um objeto para entrada de dados
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
 
         System.out.printf("// %s //%n", nome);
 
-        this.letra = lerTexto(entrada, "Uma letra de 'A' a 'H':").charAt(0); // Extrai o primeiro caractere da String
+        this.letra = lerTexto(entrada, "Uma letra de 'A' a 'H':").charAt(0);
         this.codigo = lerTexto(entrada, "A letra do estado seguida de um número de 01 a 04:");
         this.cidade = lerTexto(entrada, "Digite o nome da cidade:");
         this.populacao = Integer.parseInt(lerTexto(entrada, "Digite a população:"));
