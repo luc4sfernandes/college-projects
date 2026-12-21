@@ -38,26 +38,18 @@ public class Carta {
 
         System.out.printf("// %s //%n", nome);
 
-        System.out.println("Uma letra de 'A' a 'H':");
-        this.letra = entrada.readLine().charAt(0); // Extrai o primeiro caractere da String
+        this.letra = lerTexto(entrada, "Uma letra de 'A' a 'H':").charAt(0); // Extrai o primeiro caractere da String
+        this.codigo = lerTexto(entrada, "A letra do estado seguida de um número de 01 a 04:");
+        this.cidade = lerTexto(entrada, "Digite o nome da cidade:");
+        this.populacao = Integer.parseInt(lerTexto(entrada, "Digite a população:"));
+        this.area = Double.parseDouble(lerTexto(entrada, "Digite a área:"));
+        this.pib = Double.parseDouble(lerTexto(entrada, "Digite o PIB:"));
+        this.pontosTuristicos = Integer.parseInt(lerTexto(entrada, "Digite o número de pontos turísticos:"));
+    }
 
-        System.out.println("A letra do estado seguida de um número de 01 a 04:");
-        this.codigo = entrada.readLine();
-
-        System.out.println("Digite o nome da cidade:");
-        this.cidade = entrada.readLine();
-
-        System.out.println("Digite a população:");
-        this.populacao = Integer.parseInt(entrada.readLine());
-
-        System.out.println("Digite a área:");
-        this.area = Double.parseDouble(entrada.readLine());
-
-        System.out.println("Digite o PIB:");
-        this.pib = Double.parseDouble(entrada.readLine());
-
-        System.out.println("Digite o número de pontos turísticos:");
-        this.pontosTuristicos = Integer.parseInt(entrada.readLine());
+    private String lerTexto(BufferedReader entrada, String mensagem) throws IOException {
+        System.out.println(mensagem);
+        return entrada.readLine();
     }
 
     public void imprimir() {
