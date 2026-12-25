@@ -178,7 +178,11 @@ Lê a quantidade de cartas, cria os objetos, chama o cadastro, imprime as cartas
 As refatorações recentes removeram a repetição do laço de comparação (`ComparacaoCartas.comparar(...)`) e do bloco de pergunta/leitura no cadastro (`Carta.lerTexto(...)`), preservando o comportamento existente. Ainda restam estes pontos:
 
 - **Empates não tratados:** quando os valores são iguais, `comparar(...)` não grava resultado. Com índices fixos na impressão, um empate pode deslocar as chaves e gerar exceção ou valor incorreto.
+
 - **Comparação apenas entre cartas vizinhas:** o laço compara `i` com `i + 1`, não todos os pares. Com 3 ou mais cartas, um mesmo atributo pode inserir mais de uma chave e quebrar os índices fixos usados na impressão.
+
 - **Impressão acoplada à ordem de inserção:** os métodos usam `resultadosPorAtributo.get(0)` até `get(5)` e `getValue(0)` até `getValue(5)`. O ideal é guardar o vencedor e o valor por atributo, sem depender da posição no mapa.
+
 - **Validação de entrada limitada:** o programa não valida quantidade menor que 2 cartas; nesse caso a execução pode falhar.
+
 - **Próximos passos:** tratar empate em `comparar(...)`, registrar o resultado de cada atributo de forma explícita e remover os índices fixos da impressão.
