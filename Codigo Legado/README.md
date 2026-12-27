@@ -1,6 +1,6 @@
 # Código Legado
 
-Projetos Java de código aberto, escritos em português, preservados aqui como referência de estudo. A ideia é refatorar cada um no futuro, mantendo o código original intacto nesta pasta até lá.
+Projetos Java de código aberto com documentação e interface em português, preservados aqui como referência de estudo. A ideia é refatorar cada um no futuro, mantendo o código original intacto nesta pasta até lá.
 
 Os arquivos foram copiados do histórico dos repositórios originais (sem a pasta `.git`), com autoria e links preservados abaixo.
 
@@ -10,7 +10,7 @@ Os arquivos foram copiados do histórico dos repositórios originais (sem a past
 | --- | --- | --- | --- |
 | `Facil/ChuckTetris` | Fácil | [ChuckTetris](https://github.com/kaleupuskas/ChuckTetris) | Kaléu Caminha, Murilo Laghi e Robinson Zimmermann — UFSC, 2007 |
 | `Medio/RemoteBattle` | Médio | [RemoteBattle](https://github.com/tulios/remotebattle) | tulios e Pedro Capaça — 2009 |
-| `Dificil/JitaKyoei` | Difícil | [JitaKyoei](https://github.com/aecio/JitaKyoei) | Aecio Santos e wanSouza — IFPI, 2009-2010 |
+| `Dificil/JitaKyoei` | Difícil | [JitaKyoei](https://github.com/aecio/JitaKyoei) | Aecio Santos e wanSouza — 2009-2010 |
 
 ## Projetos
 
@@ -30,7 +30,7 @@ Batalha naval multiplayer em Swing + RMI, usando apenas a JDK. Pacotes `dominio`
 
 ### Difícil — JitaKyoei (2009-2010)
 
-Sistema de gestão em Swing com persistência DB4O e bibliotecas JGoodies/TableLayout. Camadas `business`, `facade`, `model` e `view`, com MVC, Facade, Decorator e DAO. Inclui documentação (SRS, DER, diagramas) na pasta `documentos/` e testes JUnit em `test/`.
+Sistema de gestão em Swing com persistência DB4O e bibliotecas de UI (JGoodies, jCalendar, TableLayout, PgsLookAndFeel). Camadas `business`, `facade`, `model` e `view`, com MVC, Facade, Decorator e DAO. Inclui documentação (SRS, DER, diagramas) na pasta `documentos/` e testes JUnit em `test/`.
 
 - Repositório original: https://github.com/aecio/JitaKyoei
 - Autores: Aecio Santos, wanSouza
@@ -41,4 +41,4 @@ Cada subpasta mantém o conteúdo original do projeto, incluindo documentação 
 
 ## Licenças
 
-As licenças originais de cada projeto continuam válidas. Consulte o repositório de origem antes de reutilizar qualquer código.
+Os repositórios originais não incluem arquivo de licença. O material está aqui apenas para estudo; consulte os autores antes de reutilizar qualquer código.

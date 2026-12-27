@@ -47,7 +47,7 @@ Projetos do curso de Java. Pasta vazia por enquanto.
 
 ## 🏛️ Código Legado
 
-Projetos antigos em Java, escritos em português, preservados como referência para futuras refatorações. Veja os detalhes em [Codigo Legado](Codigo%20Legado/README.md).
+Projetos antigos em Java com documentação e interface em português, preservados como referência para futuras refatorações. Veja os detalhes em [Codigo Legado](Codigo%20Legado/README.md).
 
 | Projeto | Dificuldade | Ano |
 | --- | --- | --- |
