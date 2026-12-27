@@ -45,6 +45,16 @@ Projetos da graduação em **Análise e Desenvolvimento de Sistemas**, organizad
 
 Projetos do curso de Java. Pasta vazia por enquanto.
 
+## 🏛️ Código Legado
+
+Projetos antigos em Java, escritos em português, preservados como referência para futuras refatorações. Veja os detalhes em [Codigo Legado](Codigo%20Legado/README.md).
+
+| Projeto | Dificuldade | Ano |
+| --- | --- | --- |
+| [ChuckTetris](Codigo%20Legado/Facil/ChuckTetris/) | Fácil | 2007 |
+| [RemoteBattle](Codigo%20Legado/Medio/RemoteBattle/) | Médio | 2009 |
+| [JitaKyoei](Codigo%20Legado/Dificil/JitaKyoei/) | Difícil | 2009-2010 |
+
 ## Licença
 
 Distribuído sob a [Apache License 2.0](LICENSE).
